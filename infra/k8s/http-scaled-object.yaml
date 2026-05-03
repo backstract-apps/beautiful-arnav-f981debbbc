@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: beautiful-arnav-f981debbbc-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-southeast-1-backstractelb-f40aa1-coll-35e47b317ac14dd0a467fbb73ae623cb/ # e.g. /infallible-naveen-... beautiful-arnav-f981debbbc/
+  scaleTargetRef:
+    name: beautiful-arnav-f981debbbc-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: beautiful-arnav-f981debbbc-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m

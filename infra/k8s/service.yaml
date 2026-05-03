@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: beautiful-arnav-f981debbbc-srv
+  namespace: apps-prod
+spec:
+  selector:
+    app: beautiful-arnav-f981debbbc
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP
